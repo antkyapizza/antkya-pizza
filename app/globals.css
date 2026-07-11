@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 246 242 233;        /* cream */
+  --bg-elevated: 255 255 255;
+  --text: 18 16 13;          /* char */
+  --text-muted: 74 82 74;
+  --border: 210 205 190;
+  --glass-bg: 255 255 255;
+  --glass-border: 255 255 255;
+  --glass-alpha: 0.55;
+}
+
+.dark {
+  --bg: 10 15 12;             /* ember-950 */
+  --bg-elevated: 22 33 26;    /* ember-800 */
+  --text: 246 242 233;        /* cream */
+  --text-muted: 158 176 160;
+  --border: 40 55 44;
+  --glass-bg: 22 33 26;
+  --glass-border: 255 255 255;
+  --glass-alpha: 0.06;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--text));
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+::selection {
+  background: rgba(76, 122, 87, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(76, 122, 87, 0.45);
+  border-radius: 999px;
+}
+
+.glass {
+  background: rgba(var(--glass-bg), var(--glass-alpha));
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(var(--glass-border), 0.08);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.noise-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image: theme('backgroundImage.noise');
+  mix-blend-mode: overlay;
+  opacity: 0.5;
+}
+
+.section-eyebrow {
+  font-family: var(--font-manrope);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgb(76 122 87);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
